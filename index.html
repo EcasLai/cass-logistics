@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cass Logistics — Simple shipping. Serious care.</title>
+  <meta name="description" content="Cass Logistics delivers your shipments fast, safe, and on time. Express delivery, freight shipping, warehousing, and real-time tracking — all in one place." />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cass Logistics — Simple shipping. Serious care." />
+  <meta property="og:description" content="Fast, safe, and reliable shipping solutions for businesses of all sizes." />
+  <meta property="og:image" content="/assets/images/og-image.jpg" />
+  <meta property="og:url" content="https://casslogistics.com" />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Cass Logistics",
+    "description": "Simple shipping. Serious care.",
+    "telephone": "+1-555-234-5678",
+    "email": "hello@casslogistics.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "123 Logistics Way",
+      "addressLocality": "Commerce City",
+      "addressRegion": "CA",
+      "postalCode": "90210",
+      "addressCountry": "US"
+    },
+    "url": "https://casslogistics.com"
+  }
+  </script>
+
+  <!-- Google Fonts — include 300 weight to avoid swap in contact section -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Preload critical CSS -->
+  <link rel="preload" href="assets/css/main.css" as="style" />
+
+  <!-- model-viewer — deferred, non-blocking -->
+  <script type="module" defer src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+
+  <!-- Tailwind CSS (CDN play — swap for CLI build in production) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Page fade-in: hide body until Tailwind + fonts are ready, then reveal smoothly -->
+  <style>body { opacity: 0; }</style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/main.css" />
+
+  <!-- Alpine Intersect plugin (must load before Alpine) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/intersect@3/dist/cdn.min.js"></script>
+  <!-- Alpine.js data functions (must register before Alpine initializes) -->
+  <script defer src="assets/js/main.js"></script>
+  <!-- Alpine.js (last) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"></script>
+</head>
+
+<body class="bg-stone-50 text-stone-900 antialiased">
+
+  <!-- ═══════════════════════════════════════════════
+       NAVIGATION
+  ════════════════════════════════════════════════ -->
+  <header
+    x-data="navData()"
+    class="fixed top-0 left-0 right-0 z-50 pointer-events-none"
+    role="banner"
+  >
+    <!-- Floating pill -->
+    <div class="mx-auto mt-4 px-4 max-w-7xl pointer-events-auto">
+      <div
+        :class="scrolled ? 'shadow-xl bg-white/85 backdrop-blur-md' : 'bg-white/70 backdrop-blur-sm shadow-md'"
+        class="flex items-center justify-between h-14 px-5 rounded-full border border-white/60 transition-all duration-300"
+      >
+
+        <!-- Logo -->
+        <a href="#hero" class="flex items-center gap-2 font-display font-bold text-lg text-stone-900 shrink-0">
+          <span class="text-xl" aria-hidden="true">🦊</span>
+          <span>Cass <span class="text-orange-500">Logistics</span></span>
+        </a>
+
+        <!-- Desktop Nav + CTA (right side) -->
+        <div class="hidden md:flex items-center gap-6">
+          <nav class="flex items-center gap-6" aria-label="Main navigation">
+            <a href="#services" class="nav-link text-stone-600 hover:text-orange-500 font-medium text-sm transition-colors duration-200">Services</a>
+            <a href="#about" class="nav-link text-stone-600 hover:text-orange-500 font-medium text-sm transition-colors duration-200">About</a>
+            <a href="#pricing" class="nav-link text-stone-600 hover:text-orange-500 font-medium text-sm transition-colors duration-200">Pricing</a>
+            <a href="#contact" class="nav-link text-stone-600 hover:text-orange-500 font-medium text-sm transition-colors duration-200">Contact</a>
+          </nav>
+          <a href="#contact" class="bg-orange-500 hover:bg-orange-600 text-white font-semibold text-sm px-4 py-2 rounded-full transition-all duration-200 shadow-sm hover:shadow-md whitespace-nowrap">
+            Get a Quote
+          </a>
+        </div>
+
+        <!-- Mobile Hamburger -->
+        <button
+          @click="toggleMenu()"
+          :aria-expanded="menuOpen"
+          aria-controls="mobile-menu"
+          aria-label="Toggle navigation menu"
+          class="md:hidden p-2 rounded-full text-stone-600 hover:text-orange-500 hover:bg-orange-50 transition-colors duration-200"
+        >
+          <svg x-show="!menuOpen" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg x-show="menuOpen" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Menu — drops below the pill -->
+      <div
+        id="mobile-menu"
+        x-show="menuOpen"
+        x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="opacity-0 -translate-y-2"
+        x-transition:enter-end="opacity-100 translate-y-0"
+        x-transition:leave="transition ease-in duration-150"
+        x-transition:leave-start="opacity-100 translate-y-0"
+        x-transition:leave-end="opacity-0 -translate-y-2"
+        class="md:hidden mt-2 rounded-2xl bg-white/90 backdrop-blur-md border border-white/60 shadow-xl px-4 pb-4 pt-3"
+      >
+        <nav class="flex flex-col gap-1" aria-label="Mobile navigation">
+          <a href="#services" @click="closeMenu()" class="px-3 py-2.5 text-stone-700 hover:text-orange-500 hover:bg-orange-50 rounded-xl font-medium transition-colors duration-200">Services</a>
+          <a href="#about" @click="closeMenu()" class="px-3 py-2.5 text-stone-700 hover:text-orange-500 hover:bg-orange-50 rounded-xl font-medium transition-colors duration-200">About</a>
+          <a href="#pricing" @click="closeMenu()" class="px-3 py-2.5 text-stone-700 hover:text-orange-500 hover:bg-orange-50 rounded-xl font-medium transition-colors duration-200">Pricing</a>
+          <a href="#contact" @click="closeMenu()" class="px-3 py-2.5 text-stone-700 hover:text-orange-500 hover:bg-orange-50 rounded-xl font-medium transition-colors duration-200">Contact</a>
+          <div class="pt-2">
+            <a href="#contact" @click="closeMenu()" class="block text-center bg-orange-500 hover:bg-orange-600 text-white font-semibold px-5 py-2.5 rounded-full transition-all duration-200">
+              Get a Quote
+            </a>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ═══════════════════════════════════════════════
+         HERO
+    ════════════════════════════════════════════════ -->
+    <section id="hero" class="relative overflow-hidden pt-24 pb-0 md:pt-28 min-h-[92vh] flex items-center" style="background-color:#FAF8F5">
+
+      <!-- Ambient glow behind the model -->
+      <div class="absolute right-0 top-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full bg-orange-400 opacity-[0.15] blur-[140px] pointer-events-none" aria-hidden="true"></div>
+      <!-- Subtle top-left warm tint -->
+      <div class="absolute -top-32 -left-32 w-[400px] h-[400px] rounded-full bg-orange-300 opacity-[0.18] blur-[100px] pointer-events-none" aria-hidden="true"></div>
+
+      <div class="max-w-6xl mx-auto px-6 w-full">
+        <div class="flex flex-col lg:grid lg:grid-cols-[1fr_460px] lg:gap-8 lg:items-center">
+
+          <!-- Left: Copy -->
+          <div class="text-left hero-copy">
+
+            <!-- Badge — no emoji, just text -->
+            <div class="inline-flex items-center border border-orange-500/30 text-orange-500 text-xs font-medium px-3.5 py-1 rounded-full mb-10 tracking-widest uppercase">
+              Trusted by local businesses
+            </div>
+
+            <!-- Headline — massive, tight, black weight -->
+            <h1 class="font-display font-black text-[clamp(3.2rem,9vw,6.5rem)] text-stone-900 leading-[0.9] tracking-tight mb-7">
+              Ship it.<br />
+              <span class="text-orange-500">For real.</span>
+            </h1>
+
+            <!-- Sub — noticeably smaller, muted -->
+            <p class="text-stone-500 text-[0.95rem] leading-relaxed mb-10 max-w-sm">
+              Express delivery, freight shipping, real-time tracking — handled by people who actually give a damn.
+            </p>
+
+            <!-- CTAs -->
+            <div class="flex flex-col sm:flex-row gap-3 mb-12">
+              <a href="#contact" class="bg-orange-500 hover:bg-orange-400 active:scale-95 text-white font-bold px-8 py-3.5 rounded-full transition-all duration-200 text-center text-sm tracking-wide">
+                Get a Quote
+              </a>
+              <a href="#services" class="border border-stone-300 text-stone-500 hover:text-stone-800 hover:border-stone-400 font-medium px-8 py-3.5 rounded-full transition-all duration-200 text-center text-sm">
+                See Services
+              </a>
+            </div>
+
+            <!-- Trust row — dashes, no green ticks -->
+            <div class="flex flex-wrap gap-6 text-[0.8rem] text-stone-400 tracking-wide">
+              <span>— Same-day pickup</span>
+              <span>— Real-time tracking</span>
+              <span>— 98% on-time rate</span>
+            </div>
+
+          </div>
+
+          <!-- Right: placeholder — global fox model tracks this position -->
+          <div class="flex justify-center lg:justify-end mt-10 lg:mt-0 hero-model">
+            <div id="fox-hero-ph" class="hero-model-viewer" aria-hidden="true"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         SERVICES — sticky scroll, one at a time
+    ════════════════════════════════════════════════ -->
+    <section id="services" class="" style="background-color:#FAF8F5" x-data="servicesScroll()" @scroll.window="onScroll()">
+
+      <!-- Tall scroll driver: 6 services × ~85vh each -->
+      <div class="relative" style="height: 520vh">
+
+        <!-- Pinned panel -->
+        <div class="sticky top-0 h-screen flex flex-col justify-center bg-primary">
+
+          <!-- Section label -->
+          <p class="absolute top-8 left-1/2 -translate-x-1/2 text-orange-500 font-semibold text-xs uppercase tracking-widest">What we offer</p>
+
+          <!-- Two-panel layout: model slides L/R, text stays opposite -->
+          <div class="relative max-w-5xl mx-auto px-6 w-full" style="height: 65vh">
+
+            <!-- Invisible placeholder — global fox tracks this position -->
+            <div
+              id="fox-services-ph"
+              class="absolute bottom-0"
+              style="top: 12%; width: 40%; transition: left 0.65s cubic-bezier(0.4,0,0.2,1); pointer-events: none;"
+              :style="{ left: activeIndex % 2 === 0 ? '0%' : '60%' }"
+              aria-hidden="true"
+            ></div>
+
+            <!-- Text cards — opposite side, absolute stacked -->
+            <div
+              class="absolute top-0 bottom-0 flex items-center"
+              style="width: 52%; transition: left 0.65s cubic-bezier(0.4,0,0.2,1)"
+              :style="{ left: activeIndex % 2 === 0 ? '48%' : '0%' }"
+            >
+              <div class="relative w-full" style="min-height: 40vh">
+
+                <!-- 01 Express Delivery -->
+                <div
+                  x-show="activeIndex === 0"
+                  x-transition:enter="transition ease-out duration-500"
+                  x-transition:enter-start="opacity-0 translate-y-8"
+                  x-transition:enter-end="opacity-100 translate-y-0"
+                  x-transition:leave="transition ease-in duration-250"
+                  x-transition:leave-start="opacity-100"
+                  x-transition:leave-end="opacity-0"
+                  class="absolute inset-0 flex items-center"
+                >
+                  <div>
+                    <p class="service-index-num">01</p>
+                    <h2 class="service-title">Express Delivery</h2>
+                    <p class="service-desc">Same-day and next-day delivery for urgent shipments. Pick up by noon, delivered by end of day.</p>
+                  </div>
+                </div>
+
+                <!-- 02 Freight Shipping -->
+                <div
+                  x-show="activeIndex === 1"
+                  x-transition:enter="transition ease-out duration-500"
+                  x-transition:enter-start="opacity-0 translate-y-8"
+                  x-transition:enter-end="opacity-100 translate-y-0"
+                  x-transition:leave="transition ease-in duration-250"
+                  x-transition:leave-start="opacity-100"
+                  x-transition:leave-end="opacity-0"
+                  class="absolute inset-0 flex items-center"
+                >
+                  <div>
+                    <p class="service-index-num">02</p>
+                    <h2 class="service-title">Freight Shipping</h2>
+                    <p class="service-desc">Full and partial truckload freight solutions for large-volume shipments across the country.</p>
+                  </div>
+                </div>
+
+                <!-- 03 Warehousing -->
+                <div
+                  x-show="activeIndex === 2"
+                  x-transition:enter="transition ease-out duration-500"
+                  x-transition:enter-start="opacity-0 translate-y-8"
+                  x-transition:enter-end="opacity-100 translate-y-0"
+                  x-transition:leave="transition ease-in duration-250"
+                  x-transition:leave-start="opacity-100"
+                  x-transition:leave-end="opacity-0"
+                  class="absolute inset-0 flex items-center"
+                >
+                  <div>
+                    <p class="service-index-num">03</p>
+                    <h2 class="service-title">Warehousing</h2>
+                    <p class="service-desc">Secure, climate-controlled storage facilities with 24/7 access and inventory management.</p>
+                  </div>
+                </div>
+
+                <!-- 04 International Shipping -->
+                <div
+                  x-show="activeIndex === 3"
+                  x-transition:enter="transition ease-out duration-500"
+                  x-transition:enter-start="opacity-0 translate-y-8"
+                  x-transition:enter-end="opacity-100 translate-y-0"
+                  x-transition:leave="transition ease-in duration-250"
+                  x-transition:leave-start="opacity-100"
+                  x-transition:leave-end="opacity-0"
+                  class="absolute inset-0 flex items-center"
+                >
+                  <div>
+                    <p class="service-index-num">04</p>
+                    <h2 class="service-title">International Shipping</h2>
+                    <p class="service-desc">We handle customs, documentation, and delivery to 15+ countries — stress-free cross-border shipping.</p>
+                  </div>
+                </div>
+
+                <!-- 05 Last-Mile Delivery -->
+                <div
+                  x-show="activeIndex === 4"
+                  x-transition:enter="transition ease-out duration-500"
+                  x-transition:enter-start="opacity-0 translate-y-8"
+                  x-transition:enter-end="opacity-100 translate-y-0"
+                  x-transition:leave="transition ease-in duration-250"
+                  x-transition:leave-start="opacity-100"
+                  x-transition:leave-end="opacity-0"
+                  class="absolute inset-0 flex items-center"
+                >
+                  <div>
+                    <p class="service-index-num">05</p>
+                    <h2 class="service-title">Last-Mile Delivery</h2>
+                    <p class="service-desc">Reliable final-leg delivery direct to your customers' doors, with proof of delivery and notifications.</p>
+                  </div>
+                </div>
+
+                <!-- 06 Real-Time Tracking -->
+                <div
+                  x-show="activeIndex === 5"
+                  x-transition:enter="transition ease-out duration-500"
+                  x-transition:enter-start="opacity-0 translate-y-8"
+                  x-transition:enter-end="opacity-100 translate-y-0"
+                  x-transition:leave="transition ease-in duration-250"
+                  x-transition:leave-start="opacity-100"
+                  x-transition:leave-end="opacity-0"
+                  class="absolute inset-0 flex items-center"
+                >
+                  <div>
+                    <p class="service-index-num">06</p>
+                    <h2 class="service-title">Real-Time Tracking</h2>
+                    <p class="service-desc">Live shipment tracking with automated updates via SMS and email. Know where your package is, always.</p>
+                  </div>
+                </div>
+
+              </div>
+            </div><!-- /text panel -->
+
+          </div><!-- /two-panel layout -->
+
+          <!-- Progress dots — right edge -->
+          <div class="absolute right-6 top-1/2 -translate-y-1/2 flex flex-col gap-3" role="tablist" aria-label="Service navigation">
+            <template x-for="n in 6" :key="n">
+              <button
+                @click="goTo(n - 1)"
+                :class="activeIndex === n - 1 ? 'bg-orange-500 scale-125' : 'bg-stone-300 hover:bg-stone-400'"
+                class="w-2 h-2 rounded-full transition-all duration-200"
+                :aria-label="'Go to service ' + n"
+                role="tab"
+                :aria-selected="activeIndex === n - 1"
+              ></button>
+            </template>
+          </div>
+
+          <!-- Scroll hint -->
+          <div x-show="activeIndex === 0" class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-stone-400 text-xs tracking-wide" style="animation: bounce 2s ease-in-out infinite">
+            <span>scroll</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </div>
+
+        </div><!-- /sticky panel -->
+      </div><!-- /scroll driver -->
+
+      <!-- CTA below scroll zone -->
+      <div class="text-center py-12 border-t border-stone-100">
+        <a href="#contact" class="text-stone-400 hover:text-orange-500 font-medium transition-colors duration-200 text-sm">
+          Need something custom? Contact us →
+        </a>
+      </div>
+
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         SHOWCASE — single video, three viewport panels
+    ════════════════════════════════════════════════ -->
+    <section id="showcase" class="showcase-section">
+
+      <!-- SVG clip definition — JS writes the 3 panel rects into this -->
+      <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+        <defs>
+          <clipPath id="showcase-panels-clip" clipPathUnits="objectBoundingBox">
+            <rect id="clip-panel-0"/>
+            <rect id="clip-panel-1"/>
+            <rect id="clip-panel-2"/>
+          </clipPath>
+        </defs>
+      </svg>
+
+      <!-- z:0 — blurred backdrop, same src (browser caches, no extra download) -->
+      <video id="showcase-bg-video"
+        src="assets/video/showcase.mp4"
+        autoplay muted loop playsinline
+        class="showcase-video-bg" aria-hidden="true">
+      </video>
+
+      <!-- z:1 — same src, sharp, clipped to panel shapes by JS -->
+      <video id="showcase-sharp-video"
+        src="assets/video/showcase.mp4"
+        autoplay muted loop playsinline
+        class="showcase-video-sharp" aria-hidden="true">
+      </video>
+
+      <!-- Text z:2 -->
+      <div class="showcase-text">
+        <p class="showcase-eyebrow">On every road</p>
+        <h2 class="showcase-headline">
+          Moving freight.<br/>
+          <span>Every day.</span>
+        </h2>
+        <span class="showcase-word showcase-word--left">Fast.</span>
+        <span class="showcase-word showcase-word--right">Reliable.</span>
+      </div>
+
+      <!-- z:3 — panel frames only (transparent, borders give the window look) -->
+      <div class="showcase-panels">
+        <div class="showcase-panel" data-clip-index="0"></div>
+        <div class="showcase-panel showcase-panel--center" data-clip-index="1"></div>
+        <div class="showcase-panel" data-clip-index="2"></div>
+      </div>
+
+      <p class="showcase-caption">
+        From last-mile delivery to cross-country freight — Cass keeps your shipments moving.
+      </p>
+
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         ABOUT
+    ════════════════════════════════════════════════ -->
+    <section id="about" class="bg-[#FAF8F5] py-24 md:py-32 overflow-hidden relative">
+      <div class="max-w-6xl mx-auto px-6">
+
+        <!-- Label -->
+        <p class="text-orange-500 font-semibold text-xs uppercase tracking-widest text-center" data-animate>By the numbers</p>
+
+        <!-- Big stats row -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-stone-200 rounded-2xl overflow-hidden mb-20" data-animate>
+          <div class="bg-[#FAF8F5] px-8 py-10 flex flex-col gap-2">
+            <span class="font-display font-black text-[clamp(2.5rem,6vw,4.5rem)] text-stone-900 leading-none">3K+</span>
+            <span class="text-stone-500 text-sm tracking-wide">Shipments delivered</span>
+          </div>
+          <div class="bg-[#FAF8F5] px-8 py-10 flex flex-col gap-2">
+            <span class="font-display font-black text-[clamp(2.5rem,6vw,4.5rem)] text-orange-500 leading-none">50+</span>
+            <span class="text-stone-500 text-sm tracking-wide">Business clients</span>
+          </div>
+          <div class="bg-[#FAF8F5] px-8 py-10 flex flex-col gap-2">
+            <span class="font-display font-black text-[clamp(2.5rem,6vw,4.5rem)] text-stone-900 leading-none">98%</span>
+            <span class="text-stone-500 text-sm tracking-wide">On-time rate</span>
+          </div>
+          <div class="bg-[#FAF8F5] px-8 py-10 flex flex-col gap-2">
+            <span class="font-display font-black text-[clamp(2.5rem,6vw,4.5rem)] text-orange-500 leading-none">3</span>
+            <span class="text-stone-500 text-sm tracking-wide">States covered</span>
+          </div>
+        </div>
+
+        <!-- Story -->
+        <div class="max-w-2xl" data-animate>
+          <h2 class="font-display font-black text-[clamp(2rem,4.5vw,3.2rem)] text-stone-900 leading-tight mb-6">
+            Shipping should be simple.<br/>
+            <span class="text-orange-500">We built it that way.</span>
+          </h2>
+          <p class="text-stone-500 text-base leading-relaxed mb-8">
+            No hidden fees. No confusing tracking pages. No unanswered calls. Just real people making sure your packages get there — every single time.
+          </p>
+          <div class="flex flex-wrap gap-6 text-sm text-stone-500">
+            <span>— Transparent pricing</span>
+            <span>— Human support, 7 days</span>
+            <span>— Insured up to $500</span>
+            <span>— Carbon offset options</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Fox peeping from bottom-right — only eyes/nose visible above section edge -->
+      <div id="about-fox-wrap" class="about-fox-portrait" aria-hidden="true">
+        <model-viewer
+          id="about-fox"
+          src="assets/models/fox.glb"
+          alt="Cass the delivery fox"
+          camera-orbit="100deg 100deg auto"
+          camera-target="0m 0.5m 0m"
+          shadow-intensity="0.4"
+          exposure="1.3"
+          class="about-fox-viewer"
+          style="background: transparent;"
+        ></model-viewer>
+      </div>
+
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         TRUSTED BY — logo marquee (divider between about + how-it-works)
+    ════════════════════════════════════════════════ -->
+    <section id="testimonials" class="trusted-section">
+
+      <p class="trusted-label" data-animate>Trusted by local businesses</p>
+
+      <!-- Scrolling marquee — duplicated for seamless loop -->
+      <div class="trusted-track-wrap" aria-hidden="true">
+        <div class="trusted-track">
+          <!-- Set A -->
+          <span class="trusted-logo">Volta Supply</span>
+          <span class="trusted-dot">·</span>
+          <span class="trusted-logo">NordFreight</span>
+          <span class="trusted-dot">·</span>
+          <span class="trusted-logo">Mercato Group</span>
+          <span class="trusted-dot">·</span>
+          <span class="trusted-logo">Helios Med</span>
+          <span class="trusted-dot">·</span>
+          <span class="trusted-logo">Dune Retail</span>
+          <span class="trusted-dot">·</span>
+          <span class="trusted-logo">Apex Parts</span>
+          <span class="trusted-dot">·</span>
+          <span class="trusted-logo">Kova Brands</span>
+          <span class="trusted-dot">·</span>
+          <span class="trusted-logo">Trelo Works</span>
+          <span class="trusted-dot">·</span>
+          <!-- Set B (duplicate for loop) -->
+          <span class="trusted-logo">Volta Supply</span>
+          <span class="trusted-dot">·</span>
+          <span class="trusted-logo">NordFreight</span>
+          <span class="trusted-dot">·</span>
+          <span class="trusted-logo">Mercato Group</span>
+          <span class="trusted-dot">·</span>
+          <span class="trusted-logo">Helios Med</span>
+          <span class="trusted-dot">·</span>
+          <span class="trusted-logo">Dune Retail</span>
+          <span class="trusted-dot">·</span>
+          <span class="trusted-logo">Apex Parts</span>
+          <span class="trusted-dot">·</span>
+          <span class="trusted-logo">Kova Brands</span>
+          <span class="trusted-dot">·</span>
+          <span class="trusted-logo">Trelo Works</span>
+          <span class="trusted-dot">·</span>
+        </div>
+      </div>
+
+      <!-- Single hard-hitting stat below -->
+      <div class="trusted-stat" data-animate>
+        <span class="trusted-stat-num">98%</span>
+        <span class="trusted-stat-label">on-time delivery — every client, every month</span>
+      </div>
+
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         HOW IT WORKS
+    ════════════════════════════════════════════════ -->
+    <section id="how-it-works" class="bg-[#FAF8F5] py-24">
+      <div class="max-w-5xl mx-auto px-6">
+
+        <div class="text-center mb-16" data-animate>
+          <p class="text-orange-400 font-semibold text-sm uppercase tracking-widest mb-3">Simple process</p>
+          <h2 class="font-display font-black text-[clamp(2rem,4.5vw,3.2rem)] text-stone-900 leading-tight">
+            Ship in three steps.<br/>
+            <span class="text-orange-500">That's it.</span>
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 relative">
+
+          <!-- Step 1 -->
+          <div class="hiw-card" data-animate data-delay="0ms">
+            <div class="hiw-step">01</div>
+            <h3 class="hiw-title">Request a pickup</h3>
+            <p class="hiw-desc">Tell us what you're shipping, where it's going, and when. Takes 2 minutes online or by phone.</p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="hiw-card" data-animate data-delay="120ms">
+            <div class="hiw-step">02</div>
+            <h3 class="hiw-title">We collect it</h3>
+            <p class="hiw-desc">Our driver picks up from your door. Same-day collection available for express orders placed before noon.</p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="hiw-card" data-animate data-delay="240ms">
+            <div class="hiw-step">03</div>
+            <h3 class="hiw-title">Delivered, tracked</h3>
+            <p class="hiw-desc">Real-time updates via SMS and email. You and your recipient know exactly where it is, always.</p>
+          </div>
+
+        </div>
+
+        <div class="text-center mt-12" data-animate data-delay="300ms">
+          <a href="#contact" class="inline-block bg-orange-500 hover:bg-orange-400 text-white font-bold px-8 py-3.5 rounded-full transition-all duration-200 text-sm tracking-wide">
+            Start shipping today →
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         PRICING
+    ════════════════════════════════════════════════ -->
+    <section id="pricing" class="py-20" style="background-color:#FAF8F5">
+      <div class="max-w-6xl mx-auto px-6" x-data="pricingData()" x-effect="
+        if (typeof annual !== 'undefined') {
+          document.querySelectorAll('.price-num').forEach(el => {
+            el.classList.remove('price-flip')
+            void el.offsetWidth
+            el.classList.add('price-flip')
+          })
+        }
+      ">
+
+        <!-- Header -->
+        <div class="text-center mb-12" data-animate>
+          <p class="text-orange-500 font-semibold text-sm uppercase tracking-widest mb-3">Simple pricing</p>
+          <h2 class="font-display font-bold text-3xl md:text-4xl text-stone-900 mb-4">Plans that grow with you</h2>
+          <p class="text-stone-500 text-lg">No hidden fees. Cancel anytime.</p>
+
+          <!-- Monthly/Annual Toggle -->
+          <div class="flex items-center justify-center gap-3 mt-8">
+            <span :class="!annual ? 'text-stone-900 font-semibold' : 'text-stone-400'" class="text-sm transition-colors">Monthly</span>
+            <button
+              @click="annual = !annual"
+              :class="annual ? 'bg-orange-500' : 'bg-stone-300'"
+              class="relative w-12 h-6 rounded-full transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
+              :aria-checked="annual"
+              role="switch"
+              aria-label="Toggle annual pricing"
+            >
+              <span
+                :class="annual ? 'translate-x-6' : 'translate-x-1'"
+                class="absolute top-1 left-0 w-4 h-4 bg-white rounded-full shadow transition-transform duration-200"
+              ></span>
+            </button>
+            <span :class="annual ? 'text-stone-900 font-semibold' : 'text-stone-400'" class="text-sm transition-colors">
+              Annual
+              <span class="ml-1 bg-green-100 text-green-700 text-xs font-semibold px-1.5 py-0.5 rounded-full">Save 20%</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Plans -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <!-- Starter -->
+          <div class="bg-white rounded-2xl p-7 border border-stone-200 shadow-sm" data-animate data-delay="0ms">
+            <h3 class="font-display font-bold text-xl text-stone-900 mb-1">Starter</h3>
+            <p class="text-stone-500 text-sm mb-6">For individuals and small teams</p>
+            <div class="mb-6">
+              <span class="font-display font-extrabold text-4xl text-stone-900 price-num">$<span x-text="price('starter')"></span></span>
+              <span class="text-stone-400 text-sm">/mo</span>
+              <p x-show="annual"
+                x-transition:enter="transition ease-out duration-300"
+                x-transition:enter-start="opacity-0 translate-y-1"
+                x-transition:enter-end="opacity-100 translate-y-0"
+                x-transition:leave="transition ease-in duration-150"
+                x-transition:leave-start="opacity-100 translate-y-0"
+                x-transition:leave-end="opacity-0 translate-y-1"
+                class="text-green-600 text-sm mt-1 font-medium">Save $<span x-text="savings('starter')"></span>/year</p>
+            </div>
+            <ul class="space-y-3 mb-8 text-sm text-stone-600">
+              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Up to 50 shipments/mo</li>
+              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Standard delivery</li>
+              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Email support</li>
+              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Basic tracking</li>
+              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>1 warehouse location</li>
+            </ul>
+            <a href="#contact" class="block text-center border-2 border-orange-500 text-orange-500 hover:bg-orange-50 font-semibold px-6 py-3 rounded-full transition-all duration-200">
+              Get started
+            </a>
+          </div>
+
+          <!-- Business (Recommended) -->
+          <div class="bg-white rounded-2xl p-7 border-2 border-orange-500 shadow-md relative pricing-recommended" data-animate data-delay="80ms">
+            <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-orange-500 text-white text-xs font-bold px-4 py-1 rounded-full whitespace-nowrap">
+              ⭐ Most Popular
+            </div>
+            <h3 class="font-display font-bold text-xl text-stone-900 mb-1">Business</h3>
+            <p class="text-stone-500 text-sm mb-6">For growing businesses</p>
+            <div class="mb-6">
+              <span class="font-display font-extrabold text-4xl text-stone-900 price-num">$<span x-text="price('business')"></span></span>
+              <span class="text-stone-400 text-sm">/mo</span>
+              <p x-show="annual"
+                x-transition:enter="transition ease-out duration-300"
+                x-transition:enter-start="opacity-0 translate-y-1"
+                x-transition:enter-end="opacity-100 translate-y-0"
+                x-transition:leave="transition ease-in duration-150"
+                x-transition:leave-start="opacity-100 translate-y-0"
+                x-transition:leave-end="opacity-0 translate-y-1"
+                class="text-green-600 text-sm mt-1 font-medium">Save $<span x-text="savings('business')"></span>/year</p>
+            </div>
+            <ul class="space-y-3 mb-8 text-sm text-stone-600">
+              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Up to 200 shipments/mo</li>
+              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Express delivery included</li>
+              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Priority phone support</li>
+              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Real-time tracking</li>
+              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>3 warehouse locations</li>
+              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Custom branding on labels</li>
+            </ul>
+            <a href="#contact" class="block text-center bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-3 rounded-full transition-all duration-200 shadow-sm hover:shadow-md">
+              Get started
+            </a>
+          </div>
+
+          <!-- Enterprise -->
+          <div class="bg-white rounded-2xl p-7 border border-stone-200 shadow-sm" data-animate data-delay="160ms">
+            <h3 class="font-display font-bold text-xl text-stone-900 mb-1">Enterprise</h3>
+            <p class="text-stone-500 text-sm mb-6">For high-volume operations</p>
+            <div class="mb-6">
+              <span class="font-display font-extrabold text-4xl text-stone-900 price-num">$<span x-text="price('enterprise')"></span></span>
+              <span class="text-stone-400 text-sm">/mo</span>
+              <p x-show="annual"
+                x-transition:enter="transition ease-out duration-300"
+                x-transition:enter-start="opacity-0 translate-y-1"
+                x-transition:enter-end="opacity-100 translate-y-0"
+                x-transition:leave="transition ease-in duration-150"
+                x-transition:leave-start="opacity-100 translate-y-0"
+                x-transition:leave-end="opacity-0 translate-y-1"
+                class="text-green-600 text-sm mt-1 font-medium">Save $<span x-text="savings('enterprise')"></span>/year</p>
+            </div>
+            <ul class="space-y-3 mb-8 text-sm text-stone-600">
+              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Unlimited shipments</li>
+              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Same-day delivery</li>
+              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Dedicated account manager</li>
+              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Advanced analytics</li>
+              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Unlimited warehouse locations</li>
+              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>API access + custom contracts</li>
+            </ul>
+            <a href="#contact" class="block text-center border-2 border-orange-500 text-orange-500 hover:bg-orange-50 font-semibold px-6 py-3 rounded-full transition-all duration-200">
+              Contact sales
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Custom plan -->
+        <p class="text-center text-stone-500 text-sm mt-8" data-animate>
+          Need something different?
+          <a href="#contact" class="text-orange-500 hover:text-orange-600 font-semibold transition-colors">Talk to us about a custom plan →</a>
+        </p>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         CONTACT
+    ════════════════════════════════════════════════ -->
+    <section id="contact" class="py-24" style="background-color:#18120A">
+      <div class="max-w-5xl mx-auto px-6">
+
+        <div class="flex flex-col lg:grid lg:grid-cols-[1fr_1.1fr] lg:gap-20 lg:items-start">
+
+          <!-- Left: info -->
+          <div data-animate>
+            <h2 class="font-display font-black text-[clamp(3.5rem,6.5vw,5.5rem)] text-white leading-[0.95] mb-12">
+              Get in<br/><span class="text-orange-400">touch.</span>
+            </h2>
+
+            <div class="space-y-1">
+              <address class="contact-info-value not-italic">
+                No. 12, Jalan Industri 3/1,<br/>
+                Taman IKS Puchong,<br/>
+                47100 Puchong, Selangor
+              </address>
+              <a href="tel:+601121341297" class="contact-info-value hover:text-orange-400 transition-colors duration-200">
+                <span class="contact-info-inline-label">Phone</span>(+60) 11-2134 1297
+              </a>
+              <a href="mailto:hello@casslogistics.com" class="contact-info-value hover:text-orange-400 transition-colors duration-200">
+                <span class="contact-info-inline-label">Mail</span>hello@casslogistics.com
+              </a>
+            </div>
+
+            <!-- Social icons -->
+            <div class="flex items-center gap-2 mt-5">
+              <!-- Instagram -->
+              <a href="#" aria-label="Instagram" class="contact-social-btn">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+              </a>
+              <!-- Facebook -->
+              <a href="#" aria-label="Facebook" class="contact-social-btn">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+              </a>
+              <!-- LinkedIn -->
+              <a href="#" aria-label="LinkedIn" class="contact-social-btn">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+              </a>
+              <!-- WhatsApp -->
+              <a href="https://wa.me/601121341297" aria-label="WhatsApp" class="contact-social-btn">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Form -->
+          <div class="mt-14 lg:mt-0" data-animate data-delay="150ms">
+            <div x-data="contactData()">
+
+              <!-- Success -->
+              <div x-show="state === 'success'" x-transition class="text-center py-12">
+                <div class="text-5xl mb-4">🎉🦊</div>
+                <h3 class="font-display font-bold text-xl text-white mb-2">Message sent!</h3>
+                <p class="text-stone-400 mb-6">We'll get back to you within 2 hours.</p>
+                <button @click="reset()" class="text-orange-400 hover:text-orange-300 font-semibold transition-colors">Send another →</button>
+              </div>
+
+              <!-- Form -->
+              <form x-show="state !== 'success'" @submit.prevent="submit()" novalidate class="space-y-5">
+
+                <div>
+                  <label for="name" class="contact-field-label">Full Name</label>
+                  <input id="name" type="text" x-model="form.name" autocomplete="name"
+                    :class="errors.name ? 'border-red-400' : 'border-white/10'"
+                    class="contact-field-input" />
+                  <p x-show="errors.name" x-text="errors.name" class="text-red-400 text-xs mt-1.5"></p>
+                </div>
+
+                <div>
+                  <label for="email" class="contact-field-label">Email Address</label>
+                  <input id="email" type="email" x-model="form.email" autocomplete="email"
+                    :class="errors.email ? 'border-red-400' : 'border-white/10'"
+                    class="contact-field-input" />
+                  <p x-show="errors.email" x-text="errors.email" class="text-red-400 text-xs mt-1.5"></p>
+                </div>
+
+                <div>
+                  <label for="message" class="contact-field-label">Message</label>
+                  <textarea id="message" x-model="form.message" rows="5"
+                    :class="errors.message ? 'border-red-400' : 'border-white/10'"
+                    class="contact-field-input resize-none"></textarea>
+                  <p x-show="errors.message" x-text="errors.message" class="text-red-400 text-xs mt-1.5"></p>
+                </div>
+
+                <button type="submit" :disabled="state === 'loading'"
+                  class="w-full bg-orange-500 hover:bg-orange-400 disabled:bg-orange-800 text-white font-bold px-6 py-3.5 rounded-full transition-all duration-200 flex items-center justify-center gap-2">
+                  <span x-show="state === 'loading'" class="spinner" aria-hidden="true"></span>
+                  <span x-text="state === 'loading' ? 'Sending...' : 'Send Message'"></span>
+                </button>
+
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════════ -->
+  <footer class="bg-stone-900 text-stone-400 py-14" role="contentinfo">
+    <div class="max-w-6xl mx-auto px-6">
+
+      <!-- Top row -->
+      <div class="flex flex-col md:grid md:grid-cols-4 gap-10 pb-10 border-b border-stone-800">
+
+        <!-- Brand -->
+        <div class="md:col-span-1">
+          <a href="#hero" class="flex items-center gap-2 font-display font-bold text-xl text-white mb-3">
+            <span class="text-2xl" aria-hidden="true">🦊</span>
+            <span>Cass <span class="text-orange-400">Logistics</span></span>
+          </a>
+          <p class="text-sm leading-relaxed">Simple shipping. Serious care.</p>
+        </div>
+
+        <!-- Company -->
+        <div>
+          <h4 class="text-white font-semibold text-sm mb-4">Company</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#about" class="hover:text-orange-400 transition-colors">About Us</a></li>
+            <li><a href="#" class="hover:text-orange-400 transition-colors">Careers</a></li>
+            <li><a href="#" class="hover:text-orange-400 transition-colors">Press</a></li>
+            <li><a href="#contact" class="hover:text-orange-400 transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Services -->
+        <div>
+          <h4 class="text-white font-semibold text-sm mb-4">Services</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#services" class="hover:text-orange-400 transition-colors">Express Delivery</a></li>
+            <li><a href="#services" class="hover:text-orange-400 transition-colors">Freight Shipping</a></li>
+            <li><a href="#services" class="hover:text-orange-400 transition-colors">Warehousing</a></li>
+            <li><a href="#services" class="hover:text-orange-400 transition-colors">International</a></li>
+          </ul>
+        </div>
+
+        <!-- Support -->
+        <div>
+          <h4 class="text-white font-semibold text-sm mb-4">Support</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#" class="hover:text-orange-400 transition-colors">Help Center</a></li>
+            <li><a href="#" class="hover:text-orange-400 transition-colors">Track Shipment</a></li>
+            <li><a href="#pricing" class="hover:text-orange-400 transition-colors">Pricing</a></li>
+            <li><a href="#" class="hover:text-orange-400 transition-colors">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom row -->
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-4 pt-8">
+        <p class="text-sm">© 2026 Cass Logistics. All rights reserved.</p>
+
+        <!-- Social Icons -->
+        <div class="flex items-center gap-4" aria-label="Social media links">
+          <!-- Twitter/X -->
+          <a href="#" aria-label="Follow Cass Logistics on X" class="w-9 h-9 bg-stone-800 hover:bg-orange-500 rounded-lg flex items-center justify-center transition-colors duration-200">
+            <svg class="w-4 h-4 text-stone-300" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+          <!-- LinkedIn -->
+          <a href="#" aria-label="Follow Cass Logistics on LinkedIn" class="w-9 h-9 bg-stone-800 hover:bg-orange-500 rounded-lg flex items-center justify-center transition-colors duration-200">
+            <svg class="w-4 h-4 text-stone-300" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </a>
+          <!-- Instagram -->
+          <a href="#" aria-label="Follow Cass Logistics on Instagram" class="w-9 h-9 bg-stone-800 hover:bg-orange-500 rounded-lg flex items-center justify-center transition-colors duration-200">
+            <svg class="w-4 h-4 text-stone-300" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Global fox — single model-viewer that glides across sections -->
+  <div
+    id="fox-global"
+    aria-hidden="true"
+    style="position: fixed; z-index: 15; pointer-events: none; top: 0; left: 0; opacity: 0; transition: opacity 0.4s ease;"
+  >
+    <model-viewer
+      id="fox-main-model"
+      src="assets/models/fox.glb"
+      alt="Cass the delivery fox"
+      camera-orbit="120deg 90deg auto"
+      camera-target="0m 0.4m 0m"
+      shadow-intensity="0.5"
+      exposure="1.3"
+      class="hero-model-float"
+      style="background: transparent; width: 100%; height: 100%;"
+    ></model-viewer>
+  </div>
+
+</body>
+</html>
